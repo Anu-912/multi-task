@@ -6,10 +6,11 @@ import { Button } from "./Button";
 import { Imagefield } from "./Imagefield";
 
 export const Thirdstep = ({
-  handleNextStep,
   handlePrevStep,
   form,
   setForm,
+  errors,
+  setErrors,
 }) => {
   return (
     <div className="flex flex-col w-120 min-h-[655px] p-8  bg-[#FFF] rounded-[8px]">
@@ -43,6 +44,9 @@ export const Thirdstep = ({
 
       <div className=" flex gap-2 my-10">
         <Button onClick={handlePrevStep}>Prev</Button>
+        <Button onClick={handleNextStep} disabled={isHavingError()}>
+          Continue
+        </Button>
       </div>
     </div>
   );

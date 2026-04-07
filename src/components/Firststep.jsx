@@ -4,20 +4,26 @@ import { Logo } from "./Logo";
 import { Textfield } from "./Textfield";
 import { Button } from "./Button";
 
-export const Firststep = ({ handleNextStep, form, setForm }) => {
-  const isFirstnameValid = () => {
-    if (form.firstname === "") return "First name can not be empty.";
-    if (!/^[A-Za-z-]+$/.test(form.firstname))
+export const Firststep = ({
+  handleNextStep,
+  form,
+  setForm,
+  errors,
+  setErrors,
+}) => {
+  const isFirstnameValid = (value) => {
+    if (value === "") return "First name can not be empty.";
+    if (!/^[A-Za-z-]+$/.test(value))
       return "First name cannot contain special characters or numbers.";
   };
-  const isLastnameValid = () => {
-    if (form.lastname === "") return "Last name cannot be empty...";
-    if (!/^[A-Za-z-]+$/.test(form.lastname))
+  const isLastnameValid = (value) => {
+    if (value === "") return "Last name cannot be empty...";
+    if (!/^[A-Za-z-]+$/.test(value))
       return "Last name cannot contain special characters or numbers.";
   };
-  const isUsernameValid = () => {
-    if (form.username === "") return "Username name cannot be empty...";
-    if (!/^[a-z0-9-_.]+$/.test(form.username))
+  const isUsernameValid = (value) => {
+    if (value === "") return "Username name cannot be empty...";
+    if (!/^[a-z0-9-_.]+$/.test(value))
       return "Username can only contain lowercase letters and digits only";
   };
   const isHavingError = () => {
@@ -39,20 +45,22 @@ export const Firststep = ({ handleNextStep, form, setForm }) => {
         value={form.firstname}
         onChange={(e) => {
           setForm({ ...form, firstname: e.target.value });
+          setErrors({ ...errors, firstname: isFirstnameValid(e.target.value) });
         }}
         label="First name"
         placeholder="placeholder"
-        error={isFirstnameValid()}
+        error={errors.firstname}
       />
       <Textfield
         required={true}
         value={form.lastname}
         onChange={(e) => {
           setForm({ ...form, lastname: e.target.value });
+          setErrors({ ...errors, lastname: isLastnameValid(e.target.value) });
         }}
         label="Last name"
         placeholder="placeholder"
-        error={isLastnameValid()}
+        error={errors.lastname}
       />
       <Textfield
         required={true}
@@ -61,8 +69,9 @@ export const Firststep = ({ handleNextStep, form, setForm }) => {
         placeholder="placeholder"
         onChange={(e) => {
           setForm({ ...form, username: e.target.value });
+          setErrors({ ...errors, username: isUsernameValid(e.target.value) });
         }}
-        error={isUsernameValid()}
+        error={errors.username}
       />
       <div className=" flex gap-2 my-10">
         <Button onClick={handleNextStep} disabled={isHavingError()}>

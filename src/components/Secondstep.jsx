@@ -9,28 +9,39 @@ export const Secondstep = ({
   handlePrevStep,
   form,
   setForm,
+  errors,
+  setErrors,
 }) => {
-  const isEmailValid = () => {
-    if (form.email === "") return "Email  can not be empty.";
-    if (!/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(form.email))
+  const isEmailValid = (value) => {
+    if (value === "") return "Email  can not be empty.";
+    if (!/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(value))
       return "Email is not valid.";
   };
-  const isNumberValid = () => {
-    if (form.number === "") return "Phone number can not be empty.";
-    if (!/^[1-9]\d{7}$/.test(form.number))
+  const isNumberValid = (value) => {
+    if (value === "") return "Phone number can not be empty.";
+    if (!/^[1-9]\d{7}$/.test(value))
       return "Please enter a valid phone number.";
   };
-  const isPasswordValid = () => {
-    if (form.password === "") return "Password can not be empty.";
+  const isPasswordValid = (value) => {
+    if (value === "") return "Password can not be empty.";
     if (
       !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&^#~_\-])[A-Za-z\d@$!%*?&^#~_\-]{8,}$/.test(
-        form.password,
+        value,
       )
     )
       return "Password must include letters, numbers and at least 8 characters.";
   };
+  const isSetPasswordValid = (value) => {
+    if (value === "") return "Set password can not be empty.";
+    if (value !== password) return "Passwords do not match. Please try again.";
+  };
   const isHavingError = () => {
-    return isEmailValid() || isNumberValid() || isPasswordValid();
+    return (
+      isEmailValid() ||
+      isNumberValid() ||
+      isPasswordValid() ||
+      isSetPasswordValid()
+    );
   };
   return (
     <div className="flex flex-col w-120 min-h-[655px] p-8  bg-[#FFF] rounded-[8px]">
@@ -48,35 +59,68 @@ export const Secondstep = ({
         value={form.email}
         onChange={(e) => {
           setForm({ ...form, email: e.target.value });
+          setErrors({ ...errors, email: isEmailValid(e.target.value) });
         }}
         label="Email"
         placeholder="placeholder"
-        error={isEmailValid()}
+        error={errors.email}
       />
       <Textfield
         required={true}
         value={form.number}
         onChange={(e) => {
           setForm({ ...form, number: e.target.value });
+          setErrors({ ...errors, number: isNumberValid(e.target.value) });
         }}
         label="Phone number"
         placeholder="placeholder"
-        error={isNumberValid()}
+        error={errors.number}
       />
       <Textfield
         required={true}
         value={form.password}
         onChange={(e) => {
           setForm({ ...form, password: e.target.value });
+          setErrors({ ...errors, password: isPasswordValid(e.target.value) });
         }}
         label="Password"
         placeholder="placeholder"
-        error={isPasswordValid()}
+        error={errors.password}
+      />
+      <Textfield
+        required={true}
+        value={form.setpassword}
+        onChange={(e) => {
+          setForm({ ...form, setpassword: e.target.value });
+          setErrors({
+            ...errors,
+            setpassword: isSetPasswordValid(e.target.value),
+          });
+        }}
+        label="Set password"
+        placeholder="placeholder"
+        error={errors.setpassword}
       />
       <div className=" flex gap-2 my-10">
-        <Button onClick={handlePrevStep}>Prev</Button>
+        <Button onClick={handlePrevStep}>
+          <div className="flex">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15.705 7.41L14.295 6L8.295 12L14.295 18L15.705 16.59L11.125 12L15.705 7.41Z"
+                fill="#202124"
+              />
+            </svg>
+            Back
+          </div>
+        </Button>
         <Button onClick={handleNextStep} disabled={isHavingError()}>
-          Next
+          Continue
         </Button>
       </div>
     </div>
