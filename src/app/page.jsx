@@ -6,7 +6,7 @@ import { Thirdstep } from "@/components/Thirdstep";
 import { useEffect, useState } from "react";
 
 export default function Home() {
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(0);
 
   const [form, setForm] = useState(null);
 
