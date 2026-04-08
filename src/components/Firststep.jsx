@@ -27,7 +27,11 @@ export const Firststep = ({
       return "Username can only contain lowercase letters and digits only";
   };
   const isHavingError = () => {
-    return isFirstnameValid() || isLastnameValid() || isUsernameValid();
+    return (
+      isFirstnameValid(form.firstname) ||
+      isLastnameValid(form.lastname) ||
+      isUsernameValid(form.username)
+    );
   };
   return (
     <div className="flex flex-col w-120 min-h-[655px] p-8  bg-[#FFF] rounded-[8px]">
@@ -75,7 +79,7 @@ export const Firststep = ({
       />
       <div className=" flex gap-2 my-10">
         <Button onClick={handleNextStep} disabled={isHavingError()}>
-          Next
+          Continue 1/3
         </Button>
       </div>
     </div>

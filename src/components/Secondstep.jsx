@@ -3,7 +3,6 @@ import React, { useActionState, useState } from "react";
 import { Logo } from "./Logo";
 import { Textfield } from "./Textfield";
 import { Button } from "./Button";
-
 export const Secondstep = ({
   handleNextStep,
   handlePrevStep,
@@ -12,6 +11,8 @@ export const Secondstep = ({
   errors,
   setErrors,
 }) => {
+  const [showPassword, setShowPassword] = useState(false);
+
   const isEmailValid = (value) => {
     if (value === "") return "Email  can not be empty.";
     if (!/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(value))
@@ -31,16 +32,17 @@ export const Secondstep = ({
     )
       return "Password must include letters, numbers and at least 8 characters.";
   };
-  const isSetPasswordValid = (value) => {
+  const isSecondPasswordValid = (value) => {
     if (value === "") return "Set password can not be empty.";
-    if (value !== password) return "Passwords do not match. Please try again.";
+    if (value !== form.password)
+      return "Passwords do not match. Please try again.";
   };
   const isHavingError = () => {
     return (
-      isEmailValid() ||
-      isNumberValid() ||
-      isPasswordValid() ||
-      isSetPasswordValid()
+      isEmailValid(form.email) ||
+      isNumberValid(form.number) ||
+      isPasswordValid(form.password) ||
+      isSecondPasswordValid(form.secondpassword)
     );
   };
   return (
@@ -77,6 +79,7 @@ export const Secondstep = ({
         error={errors.number}
       />
       <Textfield
+        type={showPassword ? "text" : "password"}
         required={true}
         value={form.password}
         onChange={(e) => {
@@ -87,20 +90,26 @@ export const Secondstep = ({
         placeholder="placeholder"
         error={errors.password}
       />
-      <Textfield
-        required={true}
-        value={form.setpassword}
-        onChange={(e) => {
-          setForm({ ...form, setpassword: e.target.value });
-          setErrors({
-            ...errors,
-            setpassword: isSetPasswordValid(e.target.value),
-          });
-        }}
-        label="Set password"
-        placeholder="placeholder"
-        error={errors.setpassword}
-      />
+      <div>
+        <Textfield
+          type={showPassword ? "text" : "password"}
+          required={true}
+          value={form.secondpassword}
+          onChange={(e) => {
+            setForm({ ...form, secondpassword: e.target.value });
+            setErrors({
+              ...errors,
+              secondpassword: isSecondPasswordValid(e.target.value),
+            });
+          }}
+          label="Set password"
+          placeholder="placeholder"
+          error={errors.secondpassword}
+        />
+        <button onClick={() => setShowPassword(!showPassword)}>
+          {showPassword ? "Hide 🙈" : "Show 👁"}
+        </button>
+      </div>
       <div className=" flex gap-2 my-10">
         <Button onClick={handlePrevStep}>
           <div className="flex">
@@ -120,7 +129,7 @@ export const Secondstep = ({
           </div>
         </Button>
         <Button onClick={handleNextStep} disabled={isHavingError()}>
-          Continue
+          Continue 2/3
         </Button>
       </div>
     </div>

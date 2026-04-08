@@ -19,7 +19,7 @@ export default function Home() {
     number: "",
     birthday: "",
     image: "",
-    setpassword: "",
+    secondpassword: "",
   });
   useEffect(() => {
     if (form !== null) {
@@ -38,6 +38,7 @@ export default function Home() {
           number: "",
           birthday: "",
           image: "",
+          secondpassword: "",
         });
       }
     }
